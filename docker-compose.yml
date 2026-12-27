@@ -1,0 +1,176 @@
+name: alerts
+
+x-app-env: &app-env
+  ENGINE_DATABASE_URL: postgresql://engine:${POSTGRES_PASSWORD:-engine}@postgres:5432/alerts
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://model-stub:8372}
+  KALSHI_BASE_URL: ${KALSHI_BASE_URL:-http://kalshi-sim:8371/trade-api/v2}
+  PUSHOVER_BASE_URL: ${PUSHOVER_BASE_URL:-http://pushover-stub:8373}
+  SHEETS_BASE_URL: ${SHEETS_BASE_URL:-http://sheets-stub:8374}
+  ENGINE_MODEL: ${ENGINE_MODEL:-claude-haiku-5-5}
+  PUSHOVER_APP_TOKEN: ${PUSHOVER_APP_TOKEN:-local-app-token}
+  PUSHOVER_USER_KEY: ${PUSHOVER_USER_KEY:-local-user-key}
+  SHEETS_TOKEN: ${SHEETS_TOKEN:-local-stub-token}
+  # used by the cli container to drive the scenario from inside the network
+  N8N_URL: http://n8n:5678
+  NEWSROOM_URL: http://newsroom:8370
+  KALSHI_SIM_URL: http://kalshi-sim:8371
+  MODEL_STUB_URL: http://model-stub:8372
+  PUSHOVER_STUB_URL: http://pushover-stub:8373
+  SHEETS_STUB_URL: http://sheets-stub:8374
+
+x-app: &app
+  build: .
+  image: alerts-app:local
+  environment: *app-env
+
+x-stub-health: &stub-health
+  interval: 3s
+  timeout: 3s
+  retries: 20
+
+x-n8n-env: &n8n-env
+  DB_TYPE: postgresdb
+  DB_POSTGRESDB_HOST: postgres
+  DB_POSTGRESDB_DATABASE: n8n
+  DB_POSTGRESDB_USER: engine
+  DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD:-engine}
+  N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-local-demo-encryption-key-not-for-production}
+  GENERIC_TIMEZONE: UTC
+  TZ: UTC
+  N8N_DIAGNOSTICS_ENABLED: "false"
+  N8N_PERSONALIZATION_ENABLED: "false"
+  N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+  N8N_SECURE_COOKIE: "false"
+  N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
+  WEBHOOK_URL: http://localhost:${N8N_PORT:-5682}/
+  N8N_INSTANCE_OWNER_MANAGED_BY_ENV: "true"
+  N8N_INSTANCE_OWNER_EMAIL: owner@alerts.example.com
+  N8N_INSTANCE_OWNER_FIRST_NAME: Demo
+  N8N_INSTANCE_OWNER_LAST_NAME: Owner
+  # bcrypt of the local demo password "Alerts-demo-1"
+  N8N_INSTANCE_OWNER_PASSWORD_HASH: $$2a$$10$$rZBY1W1x7TVm8bjUx.Bk2uxC.n14.qmQxSG/SN9a5KV869PgwYWy.
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://model-stub:8372}
+  PUSHOVER_APP_TOKEN: ${PUSHOVER_APP_TOKEN:-local-app-token}
+  PUSHOVER_USER_KEY: ${PUSHOVER_USER_KEY:-local-user-key}
+  SHEETS_TOKEN: ${SHEETS_TOKEN:-local-stub-token}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-engine}
+
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_USER: engine
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-engine}
+      POSTGRES_DB: n8n
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5652}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U engine -d alerts"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *app
+    command: ["node", "scripts/migrate.js"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  newsroom:
+    <<: *app
+    command: ["node", "services/newsroom/server.js"]
+    ports:
+      - "${NEWSROOM_PORT:-8370}:8370"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8370/healthz"]
+      <<: *stub-health
+
+  kalshi-sim:
+    <<: *app
+    command: ["node", "services/kalshi-sim/server.js"]
+    ports:
+      - "${KALSHI_SIM_PORT:-8371}:8371"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8371/healthz"]
+      <<: *stub-health
+
+  model-stub:
+    <<: *app
+    command: ["node", "services/model-stub/server.js"]
+    ports:
+      - "${MODEL_STUB_PORT:-8372}:8372"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8372/healthz"]
+      <<: *stub-health
+
+  pushover-stub:
+    <<: *app
+    command: ["node", "services/pushover-stub/server.js"]
+    ports:
+      - "${PUSHOVER_STUB_PORT:-8373}:8373"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8373/healthz"]
+      <<: *stub-health
+
+  sheets-stub:
+    <<: *app
+    command: ["node", "services/sheets-stub/server.js"]
+    ports:
+      - "${SHEETS_STUB_PORT:-8374}:8374"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8374/healthz"]
+      <<: *stub-health
+
+  n8n-import:
+    image: n8nio/n8n:2.40.7
+    entrypoint: ["/bin/sh", "/bootstrap/import.sh"]
+    environment: *n8n-env
+    volumes:
+      - ./workflows:/workflows:ro
+      - ./n8n:/bootstrap:ro
+      - n8ndata:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  n8n:
+    image: n8nio/n8n:2.40.7
+    environment: *n8n-env
+    volumes:
+      - n8ndata:/home/node/.n8n
+    ports:
+      - "${N8N_PORT:-5682}:5678"
+    depends_on:
+      n8n-import:
+        condition: service_completed_successfully
+      newsroom:
+        condition: service_healthy
+      kalshi-sim:
+        condition: service_healthy
+      model-stub:
+        condition: service_healthy
+      pushover-stub:
+        condition: service_healthy
+      sheets-stub:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5678/healthz/readiness || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  cli:
+    <<: *app
+    profiles: ["cli"]
+    entrypoint: ["node", "scripts/cli.js"]
+
+volumes:
+  pgdata:
+  n8ndata:

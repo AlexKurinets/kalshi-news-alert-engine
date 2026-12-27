@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.6-alpine
+        env:
+          POSTGRES_USER: engine
+          POSTGRES_PASSWORD: engine
+          POSTGRES_DB: alerts_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U engine -d alerts_test"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Workflow files match their sources
+        run: npm run check:workflows
+      - name: Unit and database tests
+        run: npm test
+        env:
+          TEST_DATABASE_URL: postgresql://engine:engine@localhost:5432/alerts_test
+
+  compose:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install (for the end-to-end suite)
+        run: npm ci
+      - name: Bring the stack up (n8n, Postgres and the five stand-ins)
+        run: docker compose up --build -d --wait
+      - name: Smoke every documented sequence and run the end-to-end suite
+        run: bash scripts/smoke.sh
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

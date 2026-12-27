@@ -1,0 +1,180 @@
+{
+  "_note": "The scripted scenario. Each step is applied by POST /_control/step/<n> on the newsroom ; step 4 is used by the budget test, after the AI budget has run out. Items are published 'lag_seconds' before the step is applied, to stand in for a publisher's own delay.",
+  "steps": {
+    "1": [
+      {
+        "op": "publish",
+        "feed": "meridian-wire",
+        "lag_seconds": 6,
+        "item": {
+          "guid": "mw-2026-1228-heat",
+          "path": "/weather/port-calder-heat-advisory",
+          "title": "Heat advisory issued for Port Calder as temperatures climb",
+          "body": "The Weather Service issued a heat advisory for Port Calder on Sunday, saying afternoon temperatures could climb into the upper 40s, well above normal for late December. Forecasters said a warm southerly flow would peak on December 28. The advisory runs through Monday evening."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "lakeshore-ledger",
+        "lag_seconds": 4,
+        "item": {
+          "guid": "ll-55120",
+          "path": "/news/port-calder-heat-advisory?utm_source=rss&utm_medium=feed",
+          "title": "Heat advisory issued for Port Calder as temperatures climb",
+          "body": "The Weather Service issued a heat advisory for Port Calder on Sunday, saying afternoon temperatues could climb into the upper 40s, well above normal for late December. Forecasters said a warm southerly flow would peak on December 28. The advisory runs through Monday evening."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "lakeshore-ledger",
+        "lag_seconds": 9,
+        "item": {
+          "guid": "ll-55121",
+          "path": "/news/port-calder-harbor-festival",
+          "title": "Port Calder harbor festival draws record crowd",
+          "body": "More than 20,000 people attended the Port Calder harbor festival on Saturday under mild skies, organizers said. Food stalls ran out of stock by mid-afternoon and the fireworks went ahead as planned."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "harbor-business",
+        "lag_seconds": 12,
+        "item": {
+          "guid": "hbd-8840",
+          "path": "/retail/quillfield-new-stores",
+          "title": "Quillfield Outfitters opens two stores in Northgate",
+          "body": "Quillfield Outfitters opened two stores in Northgate this week and plans a third next spring, the company said."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "civic-dispatch",
+        "lag_seconds": 8,
+        "item": {
+          "guid": "cd-3350",
+          "path": "/city/library-hours",
+          "title": "Council approves longer library hours",
+          "body": "The city council approved longer weekend hours at the central library starting in January."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "bes-releases",
+        "lag_seconds": 3,
+        "item": {
+          "guid": "bes-cpi-2026-11",
+          "path": "/releases/cpi-november-2026",
+          "title": "Consumer Price Index rose 0.4% in November",
+          "body": "The Consumer Price Index increased 0.4 percent in November on a seasonally adjusted basis, the Bureau of Economic Statistics reported today. Over the last 12 months the index rose 3.1 percent. Food prices rose 0.2 percent and energy prices rose 0.9 percent."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "wx-discussions",
+        "lag_seconds": 20,
+        "item": {
+          "guid": "afd-20261226-2",
+          "path": "/discussions/2026-12-26-pm",
+          "title": "Forecast discussion: Halvern highs near 41 on Monday",
+          "body": "A weak front stalls north of Halvern, keeping Monday highs near 41 degrees before colder air arrives Tuesday. Confidence in the high temperature forecast for December 28 is moderate."
+        }
+      },
+      {
+        "op": "publish",
+        "feed": "pinecrest-energy",
+        "lag_seconds": 30,
+        "item": {
+          "guid": "per-7790",
+          "path": "/retail/pump-prices-slip",
+          "title": "Pump prices slip as Brookfield refinery restarts",
+          "body": "The national average for regular gasoline fell to $3.14 a gallon as the Brookfield refinery restarted after a two-week outage, analysts said. Prices could slip another few cents before the new year."
+        }
+      }
+    ],
+    "2": [
+      {
+        "op": "edit",
+        "feed": "bes-releases",
+        "guid": "bes-cpi-2026-11",
+        "lag_seconds": 3,
+        "title": "Correction: Consumer Price Index rose 0.3% in November",
+        "body": "Correction: The Consumer Price Index increased 0.3 percent in November on a seasonally adjusted basis, the Bureau of Economic Statistics reported today. An earlier version of this release gave the increase as 0.4 percent. Over the last 12 months the index rose 3.0 percent."
+      },
+      {
+        "op": "edit",
+        "feed": "lakeshore-ledger",
+        "guid": "ll-55120",
+        "lag_seconds": 0,
+        "body": "The Weather Service issued a heat advisory for Port Calder on Sunday, saying afternoon temperatures could climb into the upper 40s, well above normal for late December. Forecasters said a warm southerly flow would peak on December 28. The advisory runs through Monday evening."
+      },
+      {
+        "op": "mode",
+        "feed": "northgate-times",
+        "mode": "http500"
+      },
+      {
+        "op": "mode",
+        "feed": "harbor-business",
+        "mode": "markup_changed"
+      },
+      {
+        "op": "publish",
+        "feed": "wx-climate-portcalder",
+        "lag_seconds": 5,
+        "item": {
+          "guid": "wx-cli-pc-20261228",
+          "path": "/climate/port-calder/2026-12-28",
+          "title": "Daily Climate Report: Port Calder Municipal Airport, December 28, 2026",
+          "body": "Climate summary for Port Calder Municipal Airport for December 28, 2026. Maximum temperature 47°F at 2:51 PM. Minimum temperature 33°F. Precipitation 0.00 in."
+        }
+      }
+    ],
+    "3": [
+      {
+        "op": "publish",
+        "feed": "crb-press",
+        "lag_seconds": 2,
+        "item": {
+          "guid": "tag:crb.example.com,2026:decision-dec",
+          "path": "/press/decision-december-2026",
+          "title": "Board holds policy rate at 4.25%",
+          "body": "The Central Reserve Board decided at its December meeting to keep its policy rate at 4.25 percent, leaving it unchanged for a third meeting. The Board said it would continue to watch inflation and the labor market closely."
+        }
+      },
+      {
+        "op": "mode",
+        "feed": "northgate-times",
+        "mode": "ok"
+      },
+      {
+        "op": "mode",
+        "feed": "harbor-business",
+        "mode": "ok"
+      },
+      {
+        "op": "publish",
+        "feed": "northgate-times",
+        "lag_seconds": 15,
+        "item": {
+          "guid": "tag:northgatetimes.example.com,2026:9050",
+          "path": "/2026/12/28/transit-fares",
+          "title": "Northgate transit fares to rise in March",
+          "body": "Bus and tram fares in Northgate will rise by 10 cents in March, the transit authority said."
+        }
+      }
+    ],
+    "4": [
+      {
+        "op": "publish",
+        "feed": "meridian-wire",
+        "lag_seconds": 5,
+        "item": {
+          "guid": "mw-2026-1228-record",
+          "path": "/weather/port-calder-record-warmth",
+          "title": "Port Calder could see record warmth on Monday",
+          "body": "Forecasters said Port Calder could challenge its record high for December 28 if clouds clear by midday, with the heat advisory still in effect."
+        }
+      }
+    ]
+  }
+}

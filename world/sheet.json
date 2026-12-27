@@ -1,0 +1,46 @@
+{
+  "_note": "The control-panel spreadsheet as the Sheets stand-in serves it on start. Production reads the same tabs from Google Sheets.",
+  "spreadsheet_id": "local-control-panel",
+  "tabs": {
+    "Sources": [
+      ["ID", "Name", "Feed URL", "Kind", "Category", "Check every (s)", "Settles series", "Status"],
+      ["bes-releases", "Bureau of Economic Statistics releases", "http://newsroom:8370/feeds/bes-releases", "official", "economics", "30", "ECCPI, ECCLAIMS", "active"],
+      ["crb-press", "Central Reserve Board press releases", "http://newsroom:8370/feeds/crb-press", "official", "economics", "30", "ECRATE", "active"],
+      ["wx-climate-portcalder", "Climate reports: Port Calder", "http://newsroom:8370/feeds/wx-climate-portcalder", "official", "weather", "60", "WXHIGHPC", "active"],
+      ["wx-climate-halvern", "Climate reports: Halvern", "http://newsroom:8370/feeds/wx-climate-halvern", "official", "weather", "60", "WXHIGHHV", "active"],
+      ["wx-discussions", "Forecast discussions", "http://newsroom:8370/feeds/wx-discussions", "official", "weather", "60", "", "active"],
+      ["meridian-wire", "Meridian Wire", "http://newsroom:8370/feeds/meridian-wire", "news", "general", "60", "", "active"],
+      ["lakeshore-ledger", "Lakeshore Ledger", "http://newsroom:8370/feeds/lakeshore-ledger", "news", "general", "60", "", "active"],
+      ["northgate-times", "Northgate Times", "http://newsroom:8370/feeds/northgate-times", "news", "general", "60", "", "active"],
+      ["harbor-business", "Harbor Business Daily", "http://newsroom:8370/feeds/harbor-business", "news", "economics", "120", "", "active"],
+      ["civic-dispatch", "Civic Dispatch", "http://newsroom:8370/feeds/civic-dispatch", "news", "general", "120", "", "active"],
+      ["pinecrest-energy", "Pinecrest Energy Report", "http://newsroom:8370/feeds/pinecrest-energy", "news", "economics", "300", "", "active"],
+      ["canary", "Canary feed", "http://newsroom:8370/feeds/canary", "canary", "test", "30", "CANARY", "active"]
+    ],
+    "Watchlist": [
+      ["Series", "Category", "Aliases", "Active"],
+      ["WXHIGHPC", "weather", "Port Calder, heat", "yes"],
+      ["WXHIGHHV", "weather", "Halvern", "yes"],
+      ["WXHIGHLO", "weather", "Lake Orrin", "yes"],
+      ["ECCPI", "economics", "consumer price index, CPI, inflation", "yes"],
+      ["ECRATE", "economics", "Central Reserve Board, policy rate, rate decision", "yes"],
+      ["ECCLAIMS", "economics", "jobless claims, unemployment claims", "yes"],
+      ["ECGAS", "economics", "gasoline, gas prices, pump prices", "yes"],
+      ["CANARY", "test", "canary check", "yes"]
+    ],
+    "Settings": [
+      ["Key", "Value"],
+      ["budget_monthly_usd", "20"],
+      ["shortlist_min_score", "3"],
+      ["relevance_min", "0.5"],
+      ["edge_min_cents", "5"],
+      ["edge_min_contracts", "50"],
+      ["depth_window_cents", "3"],
+      ["discovery_max_per_day", "5"],
+      ["trial_hours", "24"]
+    ],
+    "Alerts": [["Sent (UTC)"]],
+    "Health": [["Source"]],
+    "Discovered": [["ID"]]
+  }
+}

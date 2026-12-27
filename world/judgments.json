@@ -1,0 +1,56 @@
+{
+  "_note": "What the offline model stand-in answers. The first rule whose url_contains and text_contains both match a story decides; any candidate market a rule doesn't list comes back as not affected. Every quoted clause must appear word for word in that market's rules (a unit test checks this).",
+  "rules": [
+    { "url_contains": "/weather/port-calder-heat-advisory", "markets": {
+      "WXHIGHPC-26DEC28-T44.5": { "affected": true, "direction": "yes", "relevance": 0.6, "clause": "is greater than 44.5°F", "value": null,
+        "reason": "An advisory for highs in the upper 40s on Dec 28 makes a high above 44.5°F more likely; it is a forecast." },
+      "WXHIGHPC-26DEC28-T46.5": { "affected": true, "direction": "yes", "relevance": 0.7, "clause": "is greater than 46.5°F", "value": null,
+        "reason": "Upper-40s highs forecast for Dec 28 favor a high above 46.5°F, but only the climate report settles it." },
+      "WXHIGHPC-26DEC28-T48.5": { "affected": true, "direction": "no", "relevance": 0.55, "clause": "is greater than 48.5°F", "value": null,
+        "reason": "Upper-40s highs could fall short of 48.5°F; a forecast, not the climate report." } } },
+    { "url_contains": "/news/port-calder-harbor-festival", "markets": {} },
+    { "url_contains": "/releases/cpi-november-2026", "text_contains": "increased 0.3 percent", "markets": {
+      "ECCPI-26NOV-T0.2": { "affected": true, "direction": "yes", "relevance": 0.95, "clause": "If the Bureau corrects the release on the day it is published, the corrected figure counts", "value": 0.3,
+        "reason": "The corrected November figure is 0.3%, still above 0.2%." },
+      "ECCPI-26NOV-T0.3": { "affected": true, "direction": "no", "relevance": 0.95, "clause": "If the Bureau corrects the release on the day it is published, the corrected figure counts", "value": 0.3,
+        "reason": "The same-day correction puts November at 0.3%, which is not greater than 0.3%." },
+      "ECCPI-26NOV-T0.4": { "affected": true, "direction": "no", "relevance": 0.9, "clause": "If the Bureau corrects the release on the day it is published, the corrected figure counts", "value": 0.3,
+        "reason": "The corrected figure, 0.3%, is below 0.4%." } } },
+    { "url_contains": "/releases/cpi-november-2026", "text_contains": "increased 0.4 percent", "markets": {
+      "ECCPI-26NOV-T0.2": { "affected": true, "direction": "yes", "relevance": 0.95, "clause": "as first published by the Bureau of Economic Statistics, is greater than 0.2%", "value": 0.4,
+        "reason": "The first published November figure is 0.4%, above 0.2%." },
+      "ECCPI-26NOV-T0.3": { "affected": true, "direction": "yes", "relevance": 0.95, "clause": "as first published by the Bureau of Economic Statistics, is greater than 0.3%", "value": 0.4,
+        "reason": "The first published November figure is 0.4%, above 0.3%." },
+      "ECCPI-26NOV-T0.4": { "affected": true, "direction": "no", "relevance": 0.9, "clause": "as first published by the Bureau of Economic Statistics, is greater than 0.4%", "value": 0.4,
+        "reason": "0.4% is not greater than 0.4%." } } },
+    { "url_contains": "/discussions/2026-12-26-pm", "markets": {
+      "WXHIGHHV-26DEC28-T40.5": { "affected": true, "direction": "yes", "relevance": 0.6, "clause": "is greater than 40.5°F", "value": null,
+        "reason": "Highs near 41 on Dec 28 sit just above the 40.5°F strike; a forecast, with moderate confidence." },
+      "WXHIGHHV-26DEC28-T42.5": { "affected": true, "direction": "no", "relevance": 0.5, "clause": "is greater than 42.5°F", "value": null,
+        "reason": "Highs near 41 make 42.5°F less likely." } } },
+    { "url_contains": "/retail/pump-prices-slip", "markets": {
+      "ECGAS-26DEC31-T3.10": { "affected": true, "direction": "yes", "relevance": 0.6, "clause": "is greater than $3.10 per gallon", "value": 3.14,
+        "reason": "A $3.14 average today is above $3.10, though a few cents' slide by Dec 31 would cross it." },
+      "ECGAS-26DEC31-T3.20": { "affected": true, "direction": "no", "relevance": 0.55, "clause": "is greater than $3.20 per gallon", "value": 3.14,
+        "reason": "Falling prices at $3.14 make $3.20 by Dec 31 less likely." } } },
+    { "url_contains": "/climate/port-calder/2026-12-28", "markets": {
+      "WXHIGHPC-26DEC28-T42.5": { "affected": true, "direction": "yes", "relevance": 1, "clause": "as reported in the Weather Service's Daily Climate Report for that station, is greater than 42.5°F", "value": 47,
+        "reason": "The climate report gives a maximum of 47°F." },
+      "WXHIGHPC-26DEC28-T44.5": { "affected": true, "direction": "yes", "relevance": 1, "clause": "as reported in the Weather Service's Daily Climate Report for that station, is greater than 44.5°F", "value": 47,
+        "reason": "The climate report gives a maximum of 47°F." },
+      "WXHIGHPC-26DEC28-T46.5": { "affected": true, "direction": "yes", "relevance": 1, "clause": "as reported in the Weather Service's Daily Climate Report for that station, is greater than 46.5°F", "value": 47,
+        "reason": "The climate report gives a maximum of 47°F." },
+      "WXHIGHPC-26DEC28-T48.5": { "affected": true, "direction": "no", "relevance": 1, "clause": "as reported in the Weather Service's Daily Climate Report for that station, is greater than 48.5°F", "value": 47,
+        "reason": "The climate report gives a maximum of 47°F, below 48.5°F." } } },
+    { "url_contains": "/press/decision-december-2026", "markets": {
+      "ECRATE-26DEC-HOLD": { "affected": true, "direction": "yes", "relevance": 0.95, "clause": "announces no change to its policy rate at its December 2026 meeting", "value": 0,
+        "reason": "The press release says the rate stays at 4.25%." },
+      "ECRATE-26DEC-CUT25": { "affected": true, "direction": "no", "relevance": 0.9, "clause": "announces a cut of 25 basis points to its policy rate", "value": 0,
+        "reason": "The Board held rather than cut." },
+      "ECRATE-26DEC-HIKE25": { "affected": true, "direction": "no", "relevance": 0.9, "clause": "announces a rise of 25 basis points to its policy rate", "value": 0,
+        "reason": "The Board held rather than raised." } } },
+    { "url_contains": "/canary/", "markets": {
+      "CANARY-TEST-PING": { "affected": true, "direction": "yes", "relevance": 1, "clause": "This test market exists only to time the alert path end to end", "value": null,
+        "reason": "Canary item for the latency check." } } }
+  ]
+}

@@ -1,0 +1,655 @@
+{
+  "_note": "Synthetic markets in Kalshi's REST shape. Every place, agency and figure is invented. 'listed: false' markets appear only after POST /_control/list-series/<series>.",
+  "series": [
+    {
+      "series_ticker": "WXHIGHPC",
+      "event_ticker": "WXHIGHPC-26DEC28",
+      "close_time": "2026-12-29T05:00:00Z",
+      "strike_type": "greater",
+      "title": "Will the high temperature at Port Calder be above {strike}°F on Dec 28, 2026?",
+      "yes_sub_title": "Above {strike}°F",
+      "rules_primary": "If the highest temperature recorded at Port Calder Municipal Airport on December 28, 2026, as reported in the Weather Service's Daily Climate Report for that station, is greater than {strike}°F, then the market resolves to Yes.",
+      "rules_secondary": "The market settles on the first Daily Climate Report published for that date. Forecasts, advisories and readings from other stations do not count. Later corrections to the report are not considered.",
+      "markets": [
+        {
+          "suffix": "T42.5",
+          "floor_strike": 42.5,
+          "book": {
+            "yes": [
+              [
+                "0.9500",
+                "120"
+              ],
+              [
+                "0.9700",
+                "180"
+              ]
+            ],
+            "no": [
+              [
+                "0.0100",
+                "40"
+              ],
+              [
+                "0.0200",
+                "60"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T44.5",
+          "floor_strike": 44.5,
+          "book": {
+            "yes": [
+              [
+                "0.8800",
+                "60"
+              ],
+              [
+                "0.9000",
+                "40"
+              ]
+            ],
+            "no": [
+              [
+                "0.0500",
+                "10"
+              ],
+              [
+                "0.0700",
+                "30"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T46.5",
+          "floor_strike": 46.5,
+          "book": {
+            "yes": [
+              [
+                "0.6400",
+                "70"
+              ],
+              [
+                "0.6600",
+                "50"
+              ]
+            ],
+            "no": [
+              [
+                "0.2600",
+                "30"
+              ],
+              [
+                "0.2800",
+                "40"
+              ],
+              [
+                "0.2900",
+                "50"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T48.5",
+          "floor_strike": 48.5,
+          "book": {
+            "yes": [
+              [
+                "0.1900",
+                "25"
+              ],
+              [
+                "0.2000",
+                "35"
+              ],
+              [
+                "0.2200",
+                "40"
+              ]
+            ],
+            "no": [
+              [
+                "0.7400",
+                "60"
+              ],
+              [
+                "0.7600",
+                "80"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "series_ticker": "WXHIGHHV",
+      "event_ticker": "WXHIGHHV-26DEC28",
+      "close_time": "2026-12-29T05:00:00Z",
+      "strike_type": "greater",
+      "title": "Will the high temperature at Halvern be above {strike}°F on Dec 28, 2026?",
+      "yes_sub_title": "Above {strike}°F",
+      "rules_primary": "If the highest temperature recorded at Halvern Regional Airport on December 28, 2026, as reported in the Weather Service's Daily Climate Report for that station, is greater than {strike}°F, then the market resolves to Yes.",
+      "rules_secondary": "The market settles on the first Daily Climate Report published for that date. Forecasts, advisories and readings from other stations do not count. Later corrections to the report are not considered.",
+      "markets": [
+        {
+          "suffix": "T38.5",
+          "floor_strike": 38.5,
+          "book": {
+            "yes": [
+              [
+                "0.7000",
+                "50"
+              ],
+              [
+                "0.7200",
+                "60"
+              ]
+            ],
+            "no": [
+              [
+                "0.2400",
+                "40"
+              ],
+              [
+                "0.2600",
+                "50"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T40.5",
+          "floor_strike": 40.5,
+          "book": {
+            "yes": [
+              [
+                "0.4400",
+                "45"
+              ],
+              [
+                "0.4600",
+                "55"
+              ]
+            ],
+            "no": [
+              [
+                "0.5000",
+                "40"
+              ],
+              [
+                "0.5200",
+                "60"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T42.5",
+          "floor_strike": 42.5,
+          "book": {
+            "yes": [
+              [
+                "0.2000",
+                "30"
+              ],
+              [
+                "0.2200",
+                "40"
+              ]
+            ],
+            "no": [
+              [
+                "0.7400",
+                "50"
+              ],
+              [
+                "0.7600",
+                "70"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "series_ticker": "WXHIGHLO",
+      "event_ticker": "WXHIGHLO-26DEC28",
+      "close_time": "2026-12-29T05:00:00Z",
+      "strike_type": "greater",
+      "listed": false,
+      "title": "Will the high temperature at Lake Orrin be above {strike}°F on Dec 28, 2026?",
+      "yes_sub_title": "Above {strike}°F",
+      "rules_primary": "If the highest temperature recorded at Lake Orrin Field on December 28, 2026, as reported in the Weather Service's Daily Climate Report for that station, is greater than {strike}°F, then the market resolves to Yes.",
+      "rules_secondary": "The market settles on the first Daily Climate Report published for that date. Forecasts, advisories and readings from other stations do not count. Later corrections to the report are not considered.",
+      "markets": [
+        {
+          "suffix": "T30.5",
+          "floor_strike": 30.5,
+          "book": {
+            "yes": [
+              [
+                "0.5500",
+                "40"
+              ],
+              [
+                "0.5700",
+                "40"
+              ]
+            ],
+            "no": [
+              [
+                "0.3900",
+                "40"
+              ],
+              [
+                "0.4100",
+                "40"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T32.5",
+          "floor_strike": 32.5,
+          "book": {
+            "yes": [
+              [
+                "0.3000",
+                "40"
+              ],
+              [
+                "0.3200",
+                "40"
+              ]
+            ],
+            "no": [
+              [
+                "0.6400",
+                "40"
+              ],
+              [
+                "0.6600",
+                "40"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "series_ticker": "ECCPI",
+      "event_ticker": "ECCPI-26NOV",
+      "close_time": "2026-12-30T13:30:00Z",
+      "strike_type": "greater",
+      "title": "Will consumer prices rise more than {strike}% in November 2026?",
+      "yes_sub_title": "Above {strike}%",
+      "rules_primary": "If the month-over-month change in the Consumer Price Index for November 2026, as first published by the Bureau of Economic Statistics, is greater than {strike}%, then the market resolves to Yes.",
+      "rules_secondary": "The first published figure counts and revisions in later monthly releases do not. If the Bureau corrects the release on the day it is published, the corrected figure counts.",
+      "markets": [
+        {
+          "suffix": "T0.2",
+          "floor_strike": 0.2,
+          "book": {
+            "yes": [
+              [
+                "0.9300",
+                "200"
+              ],
+              [
+                "0.9500",
+                "300"
+              ]
+            ],
+            "no": [
+              [
+                "0.0200",
+                "150"
+              ],
+              [
+                "0.0300",
+                "200"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T0.3",
+          "floor_strike": 0.3,
+          "book": {
+            "yes": [
+              [
+                "0.5500",
+                "50"
+              ],
+              [
+                "0.5600",
+                "60"
+              ],
+              [
+                "0.5800",
+                "80"
+              ]
+            ],
+            "no": [
+              [
+                "0.3600",
+                "40"
+              ],
+              [
+                "0.3700",
+                "60"
+              ],
+              [
+                "0.3800",
+                "140"
+              ]
+            ]
+          }
+        },
+        {
+          "suffix": "T0.4",
+          "floor_strike": 0.4,
+          "book": {
+            "yes": [
+              [
+                "0.2500",
+                "30"
+              ],
+              [
+                "0.3100",
+                "12"
+              ]
+            ],
+            "no": [
+              [
+                "0.6400",
+                "80"
+              ],
+              [
+                "0.6600",
+                "90"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "series_ticker": "ECRATE",
+      "event_ticker": "ECRATE-26DEC",
+      "close_time": "2026-12-30T19:00:00Z",
+      "strike_type": "custom",
+      "title": "Will the Central Reserve Board {outcome} at its December 2026 meeting?",
+      "yes_sub_title": "{label}",
+      "rules_primary": "If the Central Reserve Board announces {change} to its policy rate at its December 2026 meeting, as stated in the Board's press release, then the market resolves to Yes.",
+      "rules_secondary": "Only the press release issued at the end of the meeting counts. Statements by individual Board members do not.",
+      "markets": [
+        {
+          "suffix": "CUT25",
+          "custom_strike": {
+            "value": -25
+          },
+          "outcome": "cut its policy rate by 25 basis points",
+          "label": "Cut 25 bps",
+          "book": {
+            "yes": [
+              [
+                "0.0700",
+                "60"
+              ],
+              [
+                "0.0900",
+                "200"
+              ]
+            ],
+            "no": [
+              [
+                "0.8800",
+                "80"
+              ],
+              [
+                "0.8900",
+                "100"
+              ]
+            ]
+          },
+          "change": "a cut of 25 basis points"
+        },
+        {
+          "suffix": "HOLD",
+          "custom_strike": {
+            "value": 0
+          },
+          "outcome": "hold its policy rate",
+          "label": "Hold",
+          "book": {
+            "yes": [
+              [
+                "0.8400",
+                "100"
+              ],
+              [
+                "0.8600",
+                "120"
+              ]
+            ],
+            "no": [
+              [
+                "0.1000",
+                "60"
+              ],
+              [
+                "0.1100",
+                "60"
+              ],
+              [
+                "0.1200",
+                "100"
+              ]
+            ]
+          },
+          "change": "no change"
+        },
+        {
+          "suffix": "HIKE25",
+          "custom_strike": {
+            "value": 25
+          },
+          "outcome": "raise its policy rate by 25 basis points",
+          "label": "Hike 25 bps",
+          "book": {
+            "yes": [
+              [
+                "0.0100",
+                "50"
+              ],
+              [
+                "0.0200",
+                "80"
+              ]
+            ],
+            "no": [
+              [
+                "0.9600",
+                "80"
+              ],
+              [
+                "0.9700",
+                "100"
+              ]
+            ]
+          },
+          "change": "a rise of 25 basis points"
+        }
+      ]
+    },
+    {
+      "series_ticker": "ECCLAIMS",
+      "event_ticker": "ECCLAIMS-26DEC19",
+      "close_time": "2026-12-31T13:30:00Z",
+      "strike_type": "greater",
+      "title": "Will initial jobless claims exceed {strike} for the week ending Dec 19, 2026?",
+      "yes_sub_title": "Above {strike}",
+      "rules_primary": "If initial jobless claims for the week ending December 19, 2026, as first published by the Bureau of Economic Statistics, are greater than {strike}, then the market resolves to Yes.",
+      "rules_secondary": "The first published figure counts. Revisions in later weeks do not.",
+      "markets": [
+        {
+          "suffix": "T210000",
+          "floor_strike": 210000,
+          "book": {
+            "yes": [
+              [
+                "0.6000",
+                "50"
+              ],
+              [
+                "0.6200",
+                "50"
+              ]
+            ],
+            "no": [
+              [
+                "0.3400",
+                "50"
+              ],
+              [
+                "0.3600",
+                "50"
+              ]
+            ]
+          },
+          "strike_label": "210,000"
+        },
+        {
+          "suffix": "T220000",
+          "floor_strike": 220000,
+          "book": {
+            "yes": [
+              [
+                "0.3800",
+                "50"
+              ],
+              [
+                "0.4000",
+                "50"
+              ]
+            ],
+            "no": [
+              [
+                "0.5600",
+                "50"
+              ],
+              [
+                "0.5800",
+                "50"
+              ]
+            ]
+          },
+          "strike_label": "220,000"
+        }
+      ]
+    },
+    {
+      "series_ticker": "ECGAS",
+      "event_ticker": "ECGAS-26DEC31",
+      "close_time": "2026-12-31T23:59:00Z",
+      "strike_type": "greater",
+      "title": "Will the national average gasoline price be above ${strike} on Dec 31, 2026?",
+      "yes_sub_title": "Above ${strike}",
+      "rules_primary": "If the national average price of regular gasoline on December 31, 2026, as published in the Motorists Federation daily fuel report, is greater than ${strike} per gallon, then the market resolves to Yes.",
+      "rules_secondary": "Only the Motorists Federation daily fuel report for that date counts.",
+      "markets": [
+        {
+          "suffix": "T3.10",
+          "floor_strike": 3.1,
+          "book": {
+            "yes": [
+              [
+                "0.5800",
+                "60"
+              ],
+              [
+                "0.6000",
+                "60"
+              ]
+            ],
+            "no": [
+              [
+                "0.3600",
+                "60"
+              ],
+              [
+                "0.3800",
+                "60"
+              ]
+            ]
+          },
+          "strike_label": "3.10"
+        },
+        {
+          "suffix": "T3.20",
+          "floor_strike": 3.2,
+          "book": {
+            "yes": [
+              [
+                "0.2600",
+                "60"
+              ],
+              [
+                "0.2800",
+                "60"
+              ]
+            ],
+            "no": [
+              [
+                "0.6800",
+                "60"
+              ],
+              [
+                "0.7000",
+                "60"
+              ]
+            ]
+          },
+          "strike_label": "3.20"
+        }
+      ]
+    },
+    {
+      "series_ticker": "CANARY",
+      "event_ticker": "CANARY-TEST",
+      "close_time": "2027-12-31T23:59:00Z",
+      "strike_type": "custom",
+      "title": "Canary test market (latency checks only)",
+      "yes_sub_title": "Canary",
+      "rules_primary": "This test market exists only to time the alert path end to end. It never settles.",
+      "rules_secondary": "Canary items are posted at a known second by the canary feed.",
+      "markets": [
+        {
+          "suffix": "PING",
+          "custom_strike": {
+            "value": 1
+          },
+          "book": {
+            "yes": [
+              [
+                "0.4900",
+                "100"
+              ]
+            ],
+            "no": [
+              [
+                "0.4900",
+                "100"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "_note": "Synthetic feeds served by the newsroom simulator. Every outlet, agency, place and figure is invented. 'conditional: false' feeds ignore ETag and If-Modified-Since, which exercises the body-hash check. Backlog items are days old and are stored as stale on the first poll, never alerted.",
+  "feeds": [
+    {
+      "id": "bes-releases", "format": "rss", "conditional": true, "base": "https://bes.example.com",
+      "title": "Bureau of Economic Statistics: news releases",
+      "items": [
+        { "guid": "bes-ppi-2026-11", "path": "/releases/ppi-november-2026", "age_minutes": 2880,
+          "title": "Producer prices edged up 0.1% in November",
+          "body": "The Producer Price Index for final demand rose 0.1 percent in November, the Bureau of Economic Statistics reported." }
+      ]
+    },
+    {
+      "id": "crb-press", "format": "atom", "conditional": true, "base": "https://crb.example.com",
+      "title": "Central Reserve Board press releases",
+      "items": [
+        { "guid": "tag:crb.example.com,2026:minutes-nov", "path": "/press/minutes-november-2026", "age_minutes": 4320,
+          "title": "Minutes of the November meeting",
+          "body": "The Board released the minutes of its November meeting." }
+      ]
+    },
+    {
+      "id": "wx-climate-portcalder", "format": "json", "conditional": true, "base": "https://weather.example.com",
+      "title": "Weather Service climate reports: Port Calder Municipal Airport",
+      "items": [
+        { "guid": "wx-cli-pc-20261224", "path": "/climate/port-calder/2026-12-24", "age_minutes": 2900,
+          "title": "Daily Climate Report: Port Calder Municipal Airport, December 24, 2026",
+          "body": "Climate summary for December 24, 2026. Maximum temperature 39°F. Minimum temperature 28°F." }
+      ]
+    },
+    {
+      "id": "wx-climate-halvern", "format": "json", "conditional": true, "base": "https://weather.example.com",
+      "title": "Weather Service climate reports: Halvern Regional Airport",
+      "items": [
+        { "guid": "wx-cli-hv-20261224", "path": "/climate/halvern/2026-12-24", "age_minutes": 2900,
+          "title": "Daily Climate Report: Halvern Regional Airport, December 24, 2026",
+          "body": "Climate summary for December 24, 2026. Maximum temperature 35°F. Minimum temperature 24°F." }
+      ]
+    },
+    {
+      "id": "wx-discussions", "format": "rss", "conditional": false, "base": "https://weather.example.com",
+      "title": "Weather Service forecast discussions",
+      "items": [
+        { "guid": "afd-20261224-1", "path": "/discussions/2026-12-24-am", "age_minutes": 3000,
+          "title": "Forecast discussion: dry and seasonable through Christmas",
+          "body": "High pressure keeps the region dry and seasonable through Christmas Day." }
+      ]
+    },
+    {
+      "id": "meridian-wire", "format": "rss", "conditional": true, "base": "https://meridianwire.example.com",
+      "title": "Meridian Wire: top stories",
+      "items": [
+        { "guid": "mw-2026-1223-ports", "path": "/business/port-volumes-december", "age_minutes": 4500,
+          "title": "Container volumes steady at regional ports",
+          "body": "Container volumes at regional ports held steady in December, operators said." }
+      ]
+    },
+    {
+      "id": "lakeshore-ledger", "format": "rss", "conditional": true, "base": "https://lakeshoreledger.example.com",
+      "title": "Lakeshore Ledger",
+      "items": [
+        { "guid": "ll-55001", "path": "/news/school-board-budget", "age_minutes": 3500,
+          "title": "School board adopts budget", "body": "The school board adopted its budget for next year." }
+      ]
+    },
+    {
+      "id": "northgate-times", "format": "atom", "conditional": true, "base": "https://northgatetimes.example.com",
+      "title": "Northgate Times",
+      "items": [
+        { "guid": "tag:northgatetimes.example.com,2026:9001", "path": "/2026/12/23/bridge-repairs", "age_minutes": 4000,
+          "title": "Bridge repairs finish early", "body": "Repairs on the river bridge finished two weeks early." }
+      ]
+    },
+    {
+      "id": "harbor-business", "format": "rss", "conditional": true, "base": "https://harborbusiness.example.com",
+      "title": "Harbor Business Daily",
+      "items": [
+        { "guid": "hbd-8801", "path": "/retail/holiday-traffic", "age_minutes": 3200,
+          "title": "Holiday foot traffic up at downtown shops", "body": "Downtown retailers reported more visitors than last year." }
+      ]
+    },
+    {
+      "id": "civic-dispatch", "format": "json", "conditional": false, "base": "https://civicdispatch.example.com",
+      "title": "Civic Dispatch",
+      "items": [
+        { "guid": "cd-3301", "path": "/city/snow-plan", "age_minutes": 3600,
+          "title": "City publishes winter snow plan", "body": "The city published its winter snow-clearing plan." }
+      ]
+    },
+    {
+      "id": "pinecrest-energy", "format": "rss", "conditional": true, "base": "https://pinecrestenergy.example.com",
+      "title": "Pinecrest Energy Report",
+      "items": [
+        { "guid": "per-7701", "path": "/refining/maintenance-season", "age_minutes": 5000,
+          "title": "Refinery maintenance season wraps up", "body": "Most planned refinery maintenance has finished for the year." }
+      ]
+    },
+    {
+      "id": "canary", "format": "rss", "conditional": true, "base": "https://canary.example.com",
+      "title": "Canary feed",
+      "items": [
+        { "guid": "canary-boot", "path": "/canary/canary-boot", "age_minutes": 600,
+          "title": "Canary check 2026-12-26T08:00:00.000Z", "body": "Canary check posted at 2026-12-26T08:00:00.000Z." }
+      ]
+    },
+    {
+      "id": "wx-climate-lakeorrin", "format": "json", "conditional": true, "base": "https://weather.example.com",
+      "title": "Weather Service climate reports: Lake Orrin Field", "listed": false,
+      "items": [
+        { "guid": "wx-cli-lo-20261226", "path": "/climate/lake-orrin/2026-12-26", "age_minutes": 150,
+          "title": "Daily Climate Report: Lake Orrin Field, December 26, 2026",
+          "body": "Climate summary for Lake Orrin Field for December 26, 2026. Maximum temperature 29°F. Minimum temperature 14°F. Snowfall 0.4 in." }
+      ]
+    },
+    {
+      "id": "lakeorrin-visitors", "format": "rss", "conditional": true, "base": "https://lakeorrinvisitors.example.com",
+      "title": "Lake Orrin visitor news", "listed": false,
+      "items": [
+        { "guid": "lov-12", "path": "/blog/summer-trails", "age_minutes": 576000,
+          "title": "Summer trails open around Lake Orrin", "body": "Lake Orrin's lakeside trails are open for the season." }
+      ]
+    }
+  ]
+}

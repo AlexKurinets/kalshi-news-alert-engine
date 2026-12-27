@@ -1,0 +1,29 @@
+{
+  "name": "kalshi-news-alert-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "n8n workflows that watch news feeds, match stories to Kalshi markets with an LLM that must quote the settlement rules, price the orderbook with fees and push phone alerts. Read-only on Kalshi.",
+  "license": "MIT",
+  "author": "Alex Kurinets",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"tests/unit/*.test.js\" \"tests/db/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:db": "node --test --test-concurrency=1 \"tests/db/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 --test-timeout=600000 \"tests/e2e/*.test.js\"",
+    "lint": "eslint .",
+    "build:workflows": "node scripts/build-workflows.mjs",
+    "check:workflows": "node scripts/build-workflows.mjs --check"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.11.0",
+    "globals": "17.12.0"
+  }
+}

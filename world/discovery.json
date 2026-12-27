@@ -1,0 +1,11 @@
+{
+  "_note": "Candidate feeds the offline model stand-in proposes for a series with no coverage. One passes the trial gate, one is stale, one doesn't exist.",
+  "WXHIGHLO": [
+    { "url": "http://newsroom:8370/feeds/wx-climate-lakeorrin", "name": "Weather Service climate reports: Lake Orrin Field",
+      "why": "The market settles on this station's Daily Climate Report." },
+    { "url": "http://newsroom:8370/feeds/lakeorrin-visitors", "name": "Lake Orrin visitor news",
+      "why": "Local news for the Lake Orrin area." },
+    { "url": "http://newsroom:8370/feeds/lake-orrin-news", "name": "Lake Orrin News",
+      "why": "Local newspaper that may report weather." }
+  ]
+}
